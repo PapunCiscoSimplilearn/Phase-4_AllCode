@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}NetPulse{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'devices/style.css' %}">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <a class="brand" href="{% url 'devices:dashboard' %}">
+                <span class="brand-mark" aria-hidden="true">N<span>.</span></span>
+                <span>NetPulse<small>NETWORK OPERATIONS</small></span>
+            </a>
+            <div class="nav-label">WORKSPACE</div>
+            <nav class="navigation" aria-label="Main navigation">
+                <a href="{% url 'devices:dashboard' %}" {% if request.resolver_match.url_name == 'dashboard' %}class="active" aria-current="page"{% endif %}><span class="nav-symbol" aria-hidden="true">&#9638;</span> Overview</a>
+                <a href="{% url 'devices:device_list' %}" {% if request.resolver_match.url_name == 'device_list' %}class="active" aria-current="page"{% endif %}><span class="nav-symbol" aria-hidden="true">&#9776;</span> Devices</a>
+            </nav>
+            <div class="sidebar-footer"><span class="footer-dot"></span> Network workspace</div>
+        </aside>
+        <div class="workspace">
+            <header class="topbar">
+                <div class="breadcrumb">WORKSPACE <span>/</span> {% block breadcrumb %}OVERVIEW{% endblock %}</div>
+                <a class="admin-link" href="{% url 'admin:index' %}">Admin <span aria-hidden="true">&#8599;</span></a>
+            </header>
+            <main class="main-content">{% block content %}{% endblock %}</main>
+            <footer class="page-footer"><span>NETPULSE / NETWORK OPERATIONS</span><span>Device management</span></footer>
+        </div>
+    </div>
+</body>
+</html>
