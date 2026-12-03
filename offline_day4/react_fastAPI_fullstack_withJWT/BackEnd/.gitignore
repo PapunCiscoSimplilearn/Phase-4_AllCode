@@ -1,4 +1,21 @@
+# Python environments
+.venv/
 venv/
+env/
+ENV/
+
+# Environment variables and secrets
 .env
+.env.*
+!.env.example
+
+# Python cache and test output
 __pycache__/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local databases
 *.db
+*.sqlite
+*.sqlite3

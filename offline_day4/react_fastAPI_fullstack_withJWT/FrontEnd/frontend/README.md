@@ -1,3 +1,26 @@
+# Employee Management Frontend
+
+React 19 single-page application built with Vite. It provides registration and login, a protected dashboard, employee records, and an admin user view.
+
+## Run locally
+
+The FastAPI backend must be running at `http://localhost:8000`. Start it using the instructions in the repository [README](../../README.md), then run:
+
+```sh
+npm install
+npm run dev
+```
+
+Open `http://localhost:5173` in your browser.
+
+## Scripts
+
+- `npm run dev` starts the Vite development server.
+- `npm run lint` checks the frontend with ESLint.
+- `npm run build` creates the production bundle in `dist/`.
+- `npm run preview` serves the production bundle locally.
+
+The API base URL is currently configured in `src/api.js` as `http://localhost:8000`.
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
